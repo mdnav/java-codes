@@ -13,20 +13,18 @@ public class LargestOfThree {
         System.out.print("Enter third number: ");
         int c = sc.nextInt();
 
+        int largest = Math.max(a, Math.max(b, c));
+        int smallest = Math.min(a, Math.min(b, c));
+
+        System.out.println("\nLargest number: " + largest);
+        System.out.println("Smallest number: " + smallest);
+
         if (a == b && b == c) {
-            System.out.println("All three numbers are equal: " + a);
+            System.out.println("All three numbers are equal.");
+        } else if (a == b || a == c || b == c) {
+            System.out.println("Two of the numbers are equal.");
         } else {
-            int largest = a;
-
-            if (b > largest) {
-                largest = b;
-            }
-
-            if (c > largest) {
-                largest = c;
-            }
-
-            System.out.println("Largest number: " + largest);
+            System.out.println("All three numbers are different.");
         }
 
         sc.close();
