@@ -8,15 +8,37 @@ public class LeapYear {
         int year = sc.nextInt();
 
         if (year <= 0) {
-            System.out.println("Please enter a valid positive year.");
-        } else if (year % 400 == 0) {
-            System.out.println(year + " is a Leap Year.");
+            System.out.println("Error: Enter a positive year.");
+            sc.close();
+            return;
+        }
+
+        boolean leapYear;
+        String explanation;
+
+        if (year % 400 == 0) {
+            leapYear = true;
+            explanation = "The year is divisible by 400.";
         } else if (year % 100 == 0) {
-            System.out.println(year + " is not a Leap Year.");
+            leapYear = false;
+            explanation = "The year is divisible by 100 but not by 400.";
         } else if (year % 4 == 0) {
-            System.out.println(year + " is a Leap Year.");
+            leapYear = true;
+            explanation = "The year is divisible by 4 but not by 100.";
         } else {
-            System.out.println(year + " is not a Leap Year.");
+            leapYear = false;
+            explanation = "The year is not divisible by 4.";
+        }
+
+        System.out.println("\nYear: " + year);
+        System.out.println(explanation);
+
+        if (leapYear) {
+            System.out.println(year + " is a leap year.");
+            System.out.println("February has 29 days.");
+        } else {
+            System.out.println(year + " is not a leap year.");
+            System.out.println("February has 28 days.");
         }
 
         sc.close();
