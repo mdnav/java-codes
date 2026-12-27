@@ -56,6 +56,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -241,6 +242,7 @@ class NotificationAnalyticsService {
 
 @RestController
 @RequestMapping("/api/notification-analytics")
+@Validated
 class NotificationAnalyticsController {
     private final NotificationAnalyticsService service;
 
