@@ -56,6 +56,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @SpringBootApplication
 public class JDBCFunctionSpringBootNotificationDeliveryAnalyticsReportingEngineDemo {
@@ -85,8 +88,22 @@ class NotificationAnalyticsSecurityConfiguration {
     }
 
     @Bean
+    CorsConfigurationSource notificationAnalyticsCorsConfiguration(
+            @Value("${DASHBOARD_ORIGIN:http://localhost:5173}") String dashboardOrigin) {
+        CorsConfiguration cors = new CorsConfiguration();
+        cors.setAllowedOrigins(List.of(dashboardOrigin));
+        cors.setAllowedMethods(List.of("GET", "OPTIONS"));
+        cors.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        cors.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/notification-analytics/**", cors);
+        return source;
+    }
+
+    @Bean
     SecurityFilterChain notificationAnalyticsSecurity(HttpSecurity http) throws Exception {
         return http.csrf(csrf -> csrf.disable())
+            .cors(Customizer.withDefaults())
             .authorizeHttpRequests(auth -> auth.anyRequest().hasRole("ANALYST"))
             .httpBasic(Customizer.withDefaults()).build();
     }
